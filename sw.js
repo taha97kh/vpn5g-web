@@ -2,7 +2,7 @@
 // Shell (page, css, js, manifest, icons) is precached so the app opens
 // offline. The live server list is network-first: fresh data wins, the
 // last good copy is only a fallback when the network is gone.
-const CACHE = "vpn5g-web-v1";
+const CACHE = "vpn5g-web-v2";
 const SHELL = [
   "./",
   "index.html",

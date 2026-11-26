@@ -164,6 +164,38 @@ main {
   border-radius: 10px;
 }
 
+/* One-tap connect buttons */
+.connect-card {
+  border-color: var(--accent-dark);
+  background: linear-gradient(180deg, #101820, var(--card));
+}
+
+.btn-connect {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 16px 20px;
+  font-size: 18px;
+  background: var(--accent);
+  color: #04222B;
+}
+
+.btn-connect-alt {
+  background: var(--card-2);
+  color: var(--accent);
+  border: 1px solid var(--accent-dark);
+}
+
+.connect-fallback {
+  margin-top: 14px;
+  background: var(--card-2);
+  border: 1px dashed var(--accent-dark);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.connect-fallback p { margin: 0 0 8px; }
+
 .btn-row {
   display: flex;
   gap: 10px;

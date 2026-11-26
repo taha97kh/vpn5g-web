@@ -14,6 +14,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VPN 5G">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- iOS splash screens (apple-touch-startup-image) -->
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,10 +45,30 @@
       رایگان آیفون وارد می‌کنی؛ آن برنامه فیلترینگ واقعی را انجام می‌دهد.
     </p>
     <ol class="steps-mini">
-      <li>لینک اشتراک را از همین صفحه کپی کن.</li>
-      <li>یک برنامه رایگان (Streisand یا V2Box) نصب کن.</li>
-      <li>لینک را وارد کن، سرور را انتخاب کن و وصل شو.</li>
+      <li>یک برنامه رایگان آیفون (Streisand، V2Box یا sing-box) نصب کن.</li>
+      <li>دکمه اتصال همان برنامه را در بخش «اتصال» بزن — اشتراک VPN 5G خودکار وارد برنامه می‌شود.</li>
+      <li>داخل برنامه سرور را انتخاب کن و وصل شو.</li>
     </ol>
+  </section>
+
+  <!-- One-tap connect (deep links into free iOS clients) -->
+  <section class="card connect-card">
+    <h2>⚡ اتصال</h2>
+    <p class="hint">
+      برنامه رایگان آیفون را انتخاب کن؛ با یک لمس باز می‌شود و اشتراک VPN 5G داخلش وارد می‌شود.
+      تونل واقعی را همان برنامه می‌زند و سرورها از VPN 5G می‌آیند.
+    </p>
+    <a id="connectStreisand" class="btn btn-connect" href="#" rel="noopener">اتصال با Streisand</a>
+    <a id="connectV2box" class="btn btn-connect btn-connect-alt" href="#" rel="noopener">اتصال با V2Box</a>
+    <a id="connectSingbox" class="btn btn-connect btn-connect-alt" href="#" rel="noopener">اتصال با sing-box</a>
+    <div id="connectFallback" class="connect-fallback" hidden>
+      <p>اگه اپ باز نشد، اول از اپ‌استور نصبش کن و دوباره همین دکمه را بزن:</p>
+      <div class="btn-row">
+        <a class="btn btn-store" href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">نصب Streisand</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener">نصب V2Box</a>
+      </div>
+      <p class="hint">باز هم نشد؟ لینک اشتراک را از بخش پایین کپی کن و دستی وارد برنامه کن (راهنمای قدم‌به‌قدم پایین صفحه).</p>
+    </div>
   </section>
 
   <!-- Subscription link -->
@@ -66,7 +95,7 @@
         </div>
         <p class="hint">اگر برنامه در اپ‌استور پیدا نشد، منطقه Apple ID تو آن را ندارد؛ از پشتیبانی کمک بگیر.</p>
       </li>
-      <li><strong>لینک اشتراک را کپی کن</strong> (دکمه کپی در بخش بالا).</li>
+      <li><strong>لینک اشتراک را وارد کن:</strong> یا دکمه اتصال همان برنامه را در بخش «اتصال» بزن (خودکار وارد می‌شود)، یا لینک اشتراک را از بخش بالا کپی کن و دستی واردش کن.</li>
       <li>
         <strong>لینک را وارد برنامه کن:</strong>
         <ul>
@@ -89,28 +118,33 @@
       <h2>🌐 سرورهای زنده</h2>
       <button id="refreshBtn" class="btn btn-ghost btn-small" type="button">🔄 به‌روزرسانی</button>
     </div>
-    <p class="hint">لیست زنده از سرور VPN 5G. می‌توانی هر کانفیگ را جدا کپی کنی و در برنامه وارد کنی، یا از لینک اشتراک بالا استفاده کنی تا همه با هم بیایند.</p>
+    <p class="hint">کشورهای فعال VPN 5G. سرورها با لینک اشتراک داخل برنامه می‌آیند و همان‌جا انتخابشان می‌کنی؛ جزئیات کانفیگ‌ها پشت صحنه می‌ماند.</p>
     <p id="serversStatus" class="feedback" role="status" aria-live="polite">در حال بارگذاری…</p>
     <div id="serversList"></div>
   </section>
 
   <!-- Install this page -->
   <section class="card">
-    <h2>📲 نصب این صفحه روی گوشی</h2>
+    <h2>📲 نصب روی صفحه اصلی</h2>
     <p class="hint">این صفحه را مثل یک برنامه روی صفحه اصلی گوشی نصب کن تا همیشه دم دست باشد.</p>
+    <p id="installedMsg" class="feedback" hidden>✅ نصب شده — همین حالا مثل برنامه باز می‌شود.</p>
 
-    <h3>آیفون (Safari)</h3>
-    <ol class="guide">
-      <li>این صفحه را در <strong>Safari</strong> باز کن.</li>
-      <li>دکمه <strong>Share</strong> (مربع با فلش رو به بالا) را بزن.</li>
-      <li><strong>Add to Home Screen</strong> را انتخاب کن و <strong>Add</strong> را بزن.</li>
-    </ol>
+    <div id="iosInstallSteps">
+      <h3>آیفون (Safari)</h3>
+      <ol class="guide">
+        <li>این صفحه را در <strong>Safari</strong> باز کن.</li>
+        <li>دکمه <strong>Share</strong> (مربع با فلش رو به بالا) را بزن.</li>
+        <li><strong>Add to Home Screen</strong> را انتخاب کن و <strong>Add</strong> را بزن.</li>
+      </ol>
+    </div>
 
-    <h3>اندروید (Chrome)</h3>
-    <ol class="guide">
-      <li>این صفحه را در <strong>Chrome</strong> باز کن.</li>
-      <li>منوی <strong>⋮</strong> را بزن و <strong>Install app</strong> یا <strong>Add to Home screen</strong> را انتخاب کن.</li>
-    </ol>
+    <div id="androidInstallSteps">
+      <h3>اندروید (Chrome)</h3>
+      <ol class="guide">
+        <li>این صفحه را در <strong>Chrome</strong> باز کن.</li>
+        <li>منوی <strong>⋮</strong> را بزن و <strong>Install app</strong> یا <strong>Add to Home screen</strong> را انتخاب کن.</li>
+      </ol>
+    </div>
     <button id="installBtn" class="btn btn-primary" type="button" hidden>نصب برنامه</button>
   </section>
 

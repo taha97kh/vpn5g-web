@@ -1,0 +1,755 @@
+{
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns-remote",
+        "address": "https://1.1.1.1/dns-query",
+        "detour": "VPN 5G"
+      },
+      {
+        "tag": "dns-local",
+        "address": "local",
+        "detour": "direct"
+      }
+    ],
+    "rules": [
+      {
+        "outbound": "any",
+        "server": "dns-local"
+      }
+    ],
+    "final": "dns-remote",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "mixed"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "VPN 5G",
+      "outbounds": [
+        "خودکار",
+        "🌐 بین‌الملل 1",
+        "🌐 بین‌الملل 2",
+        "🌐 بین‌الملل 3",
+        "🌐 بین‌الملل 4",
+        "🌐 بین‌الملل 5",
+        "🌐 بین‌الملل 6",
+        "🌐 بین‌الملل 7",
+        "🌐 بین‌الملل 8",
+        "🌐 بین‌الملل 9",
+        "🌐 بین‌الملل 10",
+        "🌐 بین‌الملل 11",
+        "🌐 بین‌الملل 12",
+        "🌐 بین‌الملل 13",
+        "🌐 بین‌الملل 14",
+        "🌐 بین‌الملل 15",
+        "🌐 بین‌الملل 16",
+        "🌐 بین‌الملل 17",
+        "🌐 بین‌الملل 18",
+        "🌐 بین‌الملل 19",
+        "🌐 بین‌الملل 20",
+        "🌐 بین‌الملل 21",
+        "🌐 بین‌الملل 22",
+        "🌐 بین‌الملل 23",
+        "🇫🇷 فرانسه 1",
+        "🌐 بین‌الملل 24",
+        "🌐 بین‌الملل 25",
+        "🌐 بین‌الملل 26",
+        "🌐 بین‌الملل 27",
+        "🌐 بین‌الملل 28",
+        "🌐 بین‌الملل 29",
+        "🌐 بین‌الملل 30",
+        "🌐 بین‌الملل 31",
+        "🌐 بین‌الملل 32",
+        "🇫🇷 فرانسه 2",
+        "🇺🇸 آمریکا 1",
+        "🇫🇷 فرانسه 3"
+      ],
+      "default": "خودکار"
+    },
+    {
+      "type": "urltest",
+      "tag": "خودکار",
+      "outbounds": [
+        "🌐 بین‌الملل 1",
+        "🌐 بین‌الملل 2",
+        "🌐 بین‌الملل 3",
+        "🌐 بین‌الملل 4",
+        "🌐 بین‌الملل 5",
+        "🌐 بین‌الملل 6",
+        "🌐 بین‌الملل 7",
+        "🌐 بین‌الملل 8",
+        "🌐 بین‌الملل 9",
+        "🌐 بین‌الملل 10",
+        "🌐 بین‌الملل 11",
+        "🌐 بین‌الملل 12",
+        "🌐 بین‌الملل 13",
+        "🌐 بین‌الملل 14",
+        "🌐 بین‌الملل 15",
+        "🌐 بین‌الملل 16",
+        "🌐 بین‌الملل 17",
+        "🌐 بین‌الملل 18",
+        "🌐 بین‌الملل 19",
+        "🌐 بین‌الملل 20",
+        "🌐 بین‌الملل 21",
+        "🌐 بین‌الملل 22",
+        "🌐 بین‌الملل 23",
+        "🇫🇷 فرانسه 1",
+        "🌐 بین‌الملل 24",
+        "🌐 بین‌الملل 25",
+        "🌐 بین‌الملل 26",
+        "🌐 بین‌الملل 27",
+        "🌐 بین‌الملل 28",
+        "🌐 بین‌الملل 29",
+        "🌐 بین‌الملل 30",
+        "🌐 بین‌الملل 31",
+        "🌐 بین‌الملل 32",
+        "🇫🇷 فرانسه 2",
+        "🇺🇸 آمریکا 1",
+        "🇫🇷 فرانسه 3"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 50
+    },
+    {
+      "type": "vmess",
+      "tag": "🌐 بین‌الملل 1",
+      "server": "5.83.150.108",
+      "server_port": 20377,
+      "uuid": "3786e67a-41eb-4b92-b31e-417e89493b93",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "imafake.locker",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/speedtest",
+        "headers": {
+          "Host": "imafake.locker"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 2",
+      "server": "151.101.25.242",
+      "server_port": 80,
+      "uuid": "505997ba-cbdb-466e-a3ad-69c6a4553b38",
+      "transport": {
+        "type": "ws",
+        "path": "/containers/fi",
+        "headers": {
+          "Host": "mohsenchavoshi.global.ssl.fastly.net"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🌐 بین‌الملل 3",
+      "server": "57.129.140.88",
+      "server_port": 8388,
+      "method": "chacha20-ietf-poly1305",
+      "password": "k1v5g9FefdoO"
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 4",
+      "server": "104.16.2.90",
+      "server_port": 443,
+      "uuid": "aaaaaabb-4ddd-4eee-9fff-ffffffffffff",
+      "tls": {
+        "enabled": true,
+        "server_name": "ProxyVPN11.afrcloud22.mmv.kr"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/43.218.77.16=1443",
+        "headers": {
+          "Host": "afrcloud22.mmv.kr"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 5",
+      "server": "62.84.96.96",
+      "server_port": 8443,
+      "uuid": "e39b2db3-ad43-48d5-8d57-22e4998702b7",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "tradingview.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Cxvc5bVMKln6RxPs5MtviUZNDsmpfuYUK8UFBlcBaS0",
+          "short_id": "808e2d36726ee97e"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 6",
+      "server": "5.75.205.170",
+      "server_port": 10321,
+      "uuid": "5fa2319e-44a0-4497-8005-110969e98dd1"
+    },
+    {
+      "type": "vmess",
+      "tag": "🌐 بین‌الملل 7",
+      "server": "5.75.192.248",
+      "server_port": 30050,
+      "uuid": "661f6e94-8cdf-4325-b05c-41da3a7c1a72",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 8",
+      "server": "104.17.162.123",
+      "server_port": 443,
+      "uuid": "fef4a93d-eb4f-4657-b56b-32a0dc060045",
+      "tls": {
+        "enabled": true,
+        "server_name": "dev.twistsparrow.xyz",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 9",
+      "server": "104.17.147.22",
+      "server_port": 443,
+      "uuid": "2d471762-78e0-4a2a-a940-c0e606aff04b"
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 10",
+      "server": "104.25.148.191",
+      "server_port": 443,
+      "uuid": "b00c25ce-3eb2-44ea-9aac-51d55bb451e7",
+      "tls": {
+        "enabled": true,
+        "server_name": "de003c.ketabv.ir",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/FpI9q4T7OfjWkDFAPOBAo3YF",
+        "headers": {
+          "Host": "de003c.ketabv.ir"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 11",
+      "server": "45.15.170.183",
+      "server_port": 443,
+      "uuid": "30dd2eea-fe78-4660-a04f-096a7dac41e3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "mirror.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IarU4xicX8qiVO5nqzeHc6MK9A_Vw9YaAtnPHB4DswU",
+          "short_id": "916a"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 12",
+      "server": "104.17.162.123",
+      "server_port": 8443,
+      "uuid": "83f03646-fb28-44cc-9d2c-8853f6c09285",
+      "tls": {
+        "enabled": true,
+        "server_name": "r4fnviw9jl4i4rx.zjde5.de5.net",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "r4fnviw9jl4i4rx.zjde5.de5.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 13",
+      "server": "87.121.105.100",
+      "server_port": 443,
+      "uuid": "6d673cd0-d996-4c57-b959-a70cc31c9560",
+      "tls": {
+        "enabled": true,
+        "server_name": "cdnjs.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "MNTWCLyV7EquFn-J0a6KRlQZ0dt6QY5mmu7Dq8uDkxw",
+          "short_id": "c2a0b2d60a7fc300"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 14",
+      "server": "46.225.110.125",
+      "server_port": 2002,
+      "uuid": "077dca1a-97ba-4ad8-a9ca-aa06a97fa0a6",
+      "tls": {
+        "enabled": true,
+        "server_name": "play.google.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "5b1k44J87oeqOrAUrdLN9de4ZYcT9uOU4DEhFf0WHV8",
+          "short_id": ""
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 15",
+      "server": "178.239.147.37",
+      "server_port": 31687,
+      "uuid": "f8288f75-e25f-4cbd-9f1b-9588ec66a1d9",
+      "transport": {
+        "type": "ws",
+        "path": "/"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 16",
+      "server": "57.129.53.181",
+      "server_port": 23576,
+      "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "fuck.rkn",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+          "short_id": "01"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "🌐 بین‌الملل 17",
+      "server": "94.156.181.190",
+      "server_port": 31143,
+      "uuid": "6d600864-32da-49fd-baf4-7df051762454",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "imafake.locker",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/speedtest",
+        "headers": {
+          "Host": "imafake.locker"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 18",
+      "server": "45.85.119.120",
+      "server_port": 2083,
+      "uuid": "b36d2e19-d7e6-40e8-c93e-1d7b6bd90241",
+      "tls": {
+        "enabled": true,
+        "server_name": "Hn.jack7564.xyz"
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": ""
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 19",
+      "server": "104.18.94.66",
+      "server_port": 443,
+      "uuid": "752741e4-ca51-4ec2-9ebd-e8806bfa0649",
+      "tls": {
+        "enabled": true,
+        "server_name": "de001c.ketabv.ir",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/uqBYRQhpA2NzSIhejwuqjz",
+        "headers": {
+          "Host": "de001c.ketabv.ir"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 20",
+      "server": "185.148.106.138",
+      "server_port": 2096,
+      "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+      "tls": {
+        "enabled": true,
+        "server_name": "sni.111000.indevs.in"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2560",
+        "headers": {
+          "Host": "sni.111000.indevs.in"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "🌐 بین‌الملل 21",
+      "server": "46.250.243.56",
+      "server_port": 50394,
+      "uuid": "a75f3f95-ad4e-4498-fc72-dd740dd02bfc",
+      "security": "auto",
+      "alter_id": 0
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 22",
+      "server": "91.107.191.68",
+      "server_port": 16126,
+      "uuid": "52d45a9f-4e5a-4d9a-93d0-486b7d740967"
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 23",
+      "server": "188.114.98.0",
+      "server_port": 443,
+      "uuid": "829658bf-03c4-4c28-81e9-dd6ea141b2d0",
+      "tls": {
+        "enabled": true,
+        "server_name": "5jq7fvwpqt5owo2fi198sa6qoxznkzfea7en4m3xroeqrt3u3q.zjde5.de5.net",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2560",
+        "headers": {
+          "Host": "5jq7fvwpqt5owo2fi198sa6qoxznkzfea7en4m3xroeqrt3u3q.zjde5.de5.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇷 فرانسه 1",
+      "server": "afrcloud22.mmv.kr",
+      "server_port": 443,
+      "uuid": "8fc83032-cb7e-4626-8058-f7051a68eb7b",
+      "tls": {
+        "enabled": true,
+        "server_name": "afrcloud22.mmv.kr"
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/44.217.235.114=2053",
+        "headers": {
+          "Host": "afrcloud22.mmv.kr"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 24",
+      "server": "157.173.127.225",
+      "server_port": 443,
+      "uuid": "11beaf11-726d-4c11-8ce9-27308c1c608c",
+      "tls": {
+        "enabled": true,
+        "server_name": "analytics.google.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "v3EwzA9RIIh5Ndxm-gypRY6RCJhOpQ-2WO7KaH8nsC8",
+          "short_id": "eab26c4a32"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 25",
+      "server": "5.75.196.213",
+      "server_port": 16544,
+      "uuid": "2029f593-b286-4cfa-9e66-a32911ead107"
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 26",
+      "server": "92.53.191.238",
+      "server_port": 2096,
+      "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+      "tls": {
+        "enabled": true,
+        "server_name": "sni.jpmj.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2560",
+        "headers": {
+          "Host": "sni.jpmj.dev"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🌐 بین‌الملل 27",
+      "server": "94.131.123.86",
+      "server_port": 35361,
+      "method": "chacha20-ietf-poly1305",
+      "password": "g0UgfsdXOhn8McpdHpWcmo"
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🌐 بین‌الملل 28",
+      "server": "3.112.130.53",
+      "server_port": 8316,
+      "method": "chacha20-ietf-poly1305",
+      "password": "ljqdalu13.."
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🌐 بین‌الملل 29",
+      "server": "82.38.31.199",
+      "server_port": 8080,
+      "method": "chacha20-ietf-poly1305",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ"
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 30",
+      "server": "104.18.4.130",
+      "server_port": 443,
+      "uuid": "e765eb5b-8442-40e3-9532-857ba5ececa7",
+      "tls": {
+        "enabled": true,
+        "server_name": "vbox.ping-box.com",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": ""
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "🌐 بین‌الملل 31",
+      "server": "178.17.61.67",
+      "server_port": 5790,
+      "method": "chacha20-ietf-poly1305",
+      "password": "qS3skwmolrQ70q842irQD0"
+    },
+    {
+      "type": "vless",
+      "tag": "🌐 بین‌الملل 32",
+      "server": "45.130.125.160",
+      "server_port": 443,
+      "uuid": "dbc8b845-5441-4a43-98cb-2e33ecb06f59",
+      "tls": {
+        "enabled": true,
+        "server_name": "hotchoclate.graphapp.ir",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/v2rayroad",
+        "headers": {
+          "Host": "hotchoclate.graphapp.ir"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇷 فرانسه 2",
+      "server": "afrcloud22.mmv.kr",
+      "server_port": 443,
+      "uuid": "fa335d1c-e6d1-48bb-99a3-f06710a29043",
+      "tls": {
+        "enabled": true,
+        "server_name": "afrcloud22.mmv.kr",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/130.185.164.213=8443",
+        "headers": {
+          "Host": "afrcloud22.mmv.kr"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "🇺🇸 آمریکا 1",
+      "server": "support.zoom.us",
+      "server_port": 8080,
+      "uuid": "44e57485-eccc-46ef-808f-cd17ac810018",
+      "security": "auto",
+      "alter_id": 0,
+      "transport": {
+        "type": "ws",
+        "path": "/@Malinda6104",
+        "headers": {
+          "Host": "support.zoom.us"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇷 فرانسه 3",
+      "server": "fr.pineappled.org",
+      "server_port": 443,
+      "uuid": "18f72be7-0651-4037-928b-8a309d685796",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "google.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "qFBIVGsvXTMeJcdJz6GiL7DG0XNhCg7rItza7t0qTgU",
+          "short_id": "9eb31eb7572c0882"
+        }
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      }
+    ],
+    "final": "VPN 5G",
+    "auto_detect_interface": true
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true
+    }
+  }
+}

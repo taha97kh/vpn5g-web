@@ -4,6 +4,8 @@
 // (Vpn5gConstants.kt in taha97kh/vpn5g-android).
 const LIVE_JSON_URL = "https://taha97kh-vpn5g-app.static.hf.space/live_configs.json";
 const SUB_URL = "https://taha97kh-vpn5g-app.static.hf.space/sub.txt";
+const SINGBOX_URL = "https://taha97kh.github.io/vpn5g-web/singbox.json";
+const SUB_NAME = "VPN 5G";
 
 const $ = (id) => document.getElementById(id);
 
@@ -49,7 +51,39 @@ $("copySubBtn").addEventListener("click", async () => {
   }
 });
 
-// ---------- live server list ----------
+// ---------- one-tap connect (deep links into free iOS clients) ----------
+// Scheme formats verified from Marzban's official URL-scheme documentation
+// (sm1ky/marzban-docs, tutorials/url-scheme.mdx) and Hiddify's on-device
+// tutorials for Streisand / sing-box. The client app does the tunneling;
+// VPN 5G provides the servers via the subscription.
+const DEEP_LINKS = {
+  connectStreisand: "streisand://import/" + SUB_URL + "#" + encodeURIComponent(SUB_NAME),
+  connectV2box: "v2box://install-sub?url=" + encodeURIComponent(SUB_URL) +
+    "&name=" + encodeURIComponent(SUB_NAME),
+  connectSingbox: "sing-box://import-remote-profile?url=" + encodeURIComponent(SINGBOX_URL) +
+    "#" + encodeURIComponent(SUB_NAME),
+};
+
+let fallbackTimer = null;
+function armFallback() {
+  clearTimeout(fallbackTimer);
+  fallbackTimer = setTimeout(() => {
+    // Still on this page after the tap: the app probably is not installed.
+    if (!document.hidden) $("connectFallback").hidden = false;
+  }, 2500);
+}
+document.addEventListener("visibilitychange", () => {
+  // The client app opened (page went to background): no fallback needed.
+  if (document.hidden) clearTimeout(fallbackTimer);
+});
+
+for (const [id, href] of Object.entries(DEEP_LINKS)) {
+  const el = $(id);
+  el.href = href;
+  el.addEventListener("click", armFallback);
+}
+
+// ---------- live server list (countries only — configs stay hidden) ----------
 function escapeHtml(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;")
@@ -68,41 +102,24 @@ async function loadServers() {
     const data = await res.json();
     if (!Array.isArray(data) || data.length === 0) throw new Error("empty");
 
-    // Group by country label (kept as published, flag included).
-    const groups = new Map();
+    // Group by country only. Server names, addresses and config URIs are
+    // never rendered — they reach the user through the subscription import.
+    const counts = new Map();
     for (const item of data) {
       const country = item.country || "🌐 بین‌الملل";
-      if (!groups.has(country)) groups.set(country, []);
-      groups.get(country).push(item);
+      counts.set(country, (counts.get(country) || 0) + 1);
     }
 
     let html = "";
-    for (const [country, servers] of groups) {
-      html += '<div class="country-group"><div class="country-title">' +
-        escapeHtml(country) + " (" + servers.length + ")</div>";
-      for (const s of servers) {
-        const name = s.name || s.host || "سرور";
-        const proto = (s.protocol || "").toUpperCase();
-        html += '<div class="server-row">' +
-          '<div class="server-info"><div class="server-name">' + escapeHtml(name) + "</div>" +
-          (proto ? '<span class="proto-chip">' + escapeHtml(proto) + "</span>" : "") +
-          "</div>" +
-          '<button type="button" class="copy-config-btn" data-uri="' + escapeHtml(s.uri || "") + '">کپی کانفیگ</button>' +
-          "</div>";
-      }
-      html += "</div>";
+    for (const [country, count] of counts) {
+      html += '<div class="server-row">' +
+        '<div class="server-info"><div class="server-name">' +
+        escapeHtml(country) + " — VPN 5G</div></div>" +
+        '<span class="proto-chip">' + count + " سرور</span>" +
+        "</div>";
     }
     list.innerHTML = html;
-    status.textContent = "✅ " + data.length + " سرور زنده بارگذاری شد.";
-
-    list.querySelectorAll(".copy-config-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const uri = btn.getAttribute("data-uri");
-        if (!uri) { showToast("کانفیگ این سرور موجود نیست"); return; }
-        const ok = await copyText(uri);
-        showToast(ok ? "کانفیگ کپی شد ✅ در برنامه واردش کن" : "کپی نشد؛ دوباره تلاش کن");
-      });
-    });
+    status.textContent = "✅ " + counts.size + " کشور فعال است.";
   } catch (e) {
     status.textContent = "❌ لیست سرورها بارگذاری نشد. اینترنت را چک کن و «به‌روزرسانی» را بزن.";
     list.innerHTML = "";
@@ -111,6 +128,27 @@ async function loadServers() {
 
 $("refreshBtn").addEventListener("click", loadServers);
 loadServers();
+
+// ---------- install helper (detect platform, show exact steps) ----------
+(function installHelper() {
+  const ua = navigator.userAgent || "";
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+
+  if (isStandalone) {
+    $("installedMsg").hidden = false;
+    $("iosInstallSteps").hidden = true;
+    $("androidInstallSteps").hidden = true;
+  } else if (isIOS) {
+    $("androidInstallSteps").hidden = true;
+  } else if (isAndroid) {
+    $("iosInstallSteps").hidden = true;
+  }
+  // Desktop: show both sets of steps.
+})();
 
 // ---------- install prompt (Android Chrome) ----------
 let deferredPrompt = null;
@@ -130,6 +168,9 @@ $("installBtn").addEventListener("click", async () => {
 
 window.addEventListener("appinstalled", () => {
   $("installBtn").hidden = true;
+  $("installedMsg").hidden = false;
+  $("iosInstallSteps").hidden = true;
+  $("androidInstallSteps").hidden = true;
   showToast("برنامه نصب شد ✅");
 });
 
