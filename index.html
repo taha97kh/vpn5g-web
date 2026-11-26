@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TAHA VPN 5G — نسخه وب برای آیفون و مرورگر</title>
+<meta name="description" content="نسخه وب VPN 5G: لینک اشتراک و لیست سرورهای زنده برای آیفون و مرورگر. روی صفحه اصلی نصبش کن و با یک برنامه رایگان آیفون وصل شو.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<!-- iOS home-screen app -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VPN 5G">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-icon" src="icons/icon-192.png" alt="آیکون VPN 5G" width="96" height="96">
+  <h1 class="brand">TAHA VPN <span class="brand-5g">5G</span></h1>
+  <p class="tagline">فیلترشکن رایگان — نسخه وب برای آیفون و مرورگر</p>
+</header>
+
+<main>
+
+  <!-- Honest explainer -->
+  <section class="card explain">
+    <h2>این نسخه چطور کار می‌کند؟</h2>
+    <p>
+      آیفون اجازه نمی‌دهد هیچ وب‌سایت یا برنامه مرورگری خودش ترافیک را تونل کند.
+      پس این صفحه صادقانه این کار را می‌کند: <strong>لینک اشتراک VPN 5G</strong> و
+      <strong>لیست سرورهای زنده</strong> را به تو می‌دهد و تو آن را داخل یک برنامه
+      رایگان آیفون وارد می‌کنی؛ آن برنامه فیلترینگ واقعی را انجام می‌دهد.
+    </p>
+    <ol class="steps-mini">
+      <li>لینک اشتراک را از همین صفحه کپی کن.</li>
+      <li>یک برنامه رایگان (Streisand یا V2Box) نصب کن.</li>
+      <li>لینک را وارد کن، سرور را انتخاب کن و وصل شو.</li>
+    </ol>
+  </section>
+
+  <!-- Subscription link -->
+  <section class="card">
+    <h2>🔗 لینک اشتراک VPN 5G</h2>
+    <p class="hint">این لینک را کپی کن و در برنامه آیفون (Streisand یا V2Box) وارد کن. سرورها خودکار به‌روز می‌شوند.</p>
+    <div class="sub-box">
+      <code id="subUrl" dir="ltr">https://taha97kh-vpn5g-app.static.hf.space/sub.txt</code>
+    </div>
+    <button id="copySubBtn" class="btn btn-primary" type="button">📋 کپی لینک اشتراک</button>
+    <p id="copyFeedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- iPhone guide -->
+  <section class="card">
+    <h2>📱 راهنمای قدم‌به‌قدم آیفون</h2>
+    <ol class="guide">
+      <li>
+        <strong>یک برنامه رایگان نصب کن.</strong> پیشنهاد ما <strong>Streisand</strong> است
+        (رایگان، بدون تبلیغ). اگر دوست داشتی <strong>V2Box</strong> هم هست.
+        <div class="btn-row">
+          <a class="btn btn-store" href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" rel="noopener">دانلود Streisand از اپ‌استور</a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690" target="_blank" rel="noopener">دانلود V2Box از اپ‌استور</a>
+        </div>
+        <p class="hint">اگر برنامه در اپ‌استور پیدا نشد، منطقه Apple ID تو آن را ندارد؛ از پشتیبانی کمک بگیر.</p>
+      </li>
+      <li><strong>لینک اشتراک را کپی کن</strong> (دکمه کپی در بخش بالا).</li>
+      <li>
+        <strong>لینک را وارد برنامه کن:</strong>
+        <ul>
+          <li>در <strong>Streisand</strong>: دکمه <strong>+</strong> ← <strong>Import from Clipboard</strong></li>
+          <li>در <strong>V2Box</strong>: تب <strong>Configs</strong> ← دکمه <strong>+</strong> ← <strong>Import from Clipboard</strong> (یا Add Subscription و چسباندن لینک)</li>
+        </ul>
+      </li>
+      <li><strong>اشتراک را به‌روز کن</strong> (Update / Refresh) تا لیست سرورها بیاید.</li>
+      <li>
+        <strong>وصل شو:</strong> یک سرور انتخاب کن و دکمه اتصال را بزن. اولین بار آیفون اجازه
+        ساخت پروفایل VPN می‌خواهد — <strong>Allow</strong> را بزن و با رمز گوشی تأیید کن.
+      </li>
+    </ol>
+    <p class="hint">سرور کند بود؟ در خود برنامه پینگ بگیر و سریع‌ترین را انتخاب کن؛ پینگ واقعی روی گوشی خودت اندازه گرفته می‌شود.</p>
+  </section>
+
+  <!-- Live servers -->
+  <section class="card">
+    <div class="section-head">
+      <h2>🌐 سرورهای زنده</h2>
+      <button id="refreshBtn" class="btn btn-ghost btn-small" type="button">🔄 به‌روزرسانی</button>
+    </div>
+    <p class="hint">لیست زنده از سرور VPN 5G. می‌توانی هر کانفیگ را جدا کپی کنی و در برنامه وارد کنی، یا از لینک اشتراک بالا استفاده کنی تا همه با هم بیایند.</p>
+    <p id="serversStatus" class="feedback" role="status" aria-live="polite">در حال بارگذاری…</p>
+    <div id="serversList"></div>
+  </section>
+
+  <!-- Install this page -->
+  <section class="card">
+    <h2>📲 نصب این صفحه روی گوشی</h2>
+    <p class="hint">این صفحه را مثل یک برنامه روی صفحه اصلی گوشی نصب کن تا همیشه دم دست باشد.</p>
+
+    <h3>آیفون (Safari)</h3>
+    <ol class="guide">
+      <li>این صفحه را در <strong>Safari</strong> باز کن.</li>
+      <li>دکمه <strong>Share</strong> (مربع با فلش رو به بالا) را بزن.</li>
+      <li><strong>Add to Home Screen</strong> را انتخاب کن و <strong>Add</strong> را بزن.</li>
+    </ol>
+
+    <h3>اندروید (Chrome)</h3>
+    <ol class="guide">
+      <li>این صفحه را در <strong>Chrome</strong> باز کن.</li>
+      <li>منوی <strong>⋮</strong> را بزن و <strong>Install app</strong> یا <strong>Add to Home screen</strong> را انتخاب کن.</li>
+    </ol>
+    <button id="installBtn" class="btn btn-primary" type="button" hidden>نصب برنامه</button>
+  </section>
+
+  <!-- Other platforms & links -->
+  <section class="card">
+    <h2>💾 دانلود و لینک‌ها</h2>
+    <div class="link-list">
+      <a class="link-item" href="https://github.com/taha97kh/vpn5g-android/releases/tag/v1.1.33" target="_blank" rel="noopener">
+        <span>📱 برنامه اندروید (نسخه ۱٫۱٫۳۳)</span><span class="chev">‹</span>
+      </a>
+      <a class="link-item" href="https://t.me/VPN5G_IRBot" target="_blank" rel="noopener">
+        <span>🤖 ربات تلگرام VPN 5G</span><span class="chev">‹</span>
+      </a>
+      <a class="link-item" href="https://t.me/VPNCRACKNET" target="_blank" rel="noopener">
+        <span>📣 کانال تلگرام</span><span class="chev">‹</span>
+      </a>
+      <a class="link-item" href="https://t.me/Aref_5G" target="_blank" rel="noopener">
+        <span>🎧 پشتیبانی آنلاین</span><span class="chev">‹</span>
+      </a>
+    </div>
+    <p class="hint">نسخه ویندوز و خرید اشتراک از داخل ربات تلگرام انجام می‌شود.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p class="brand-small">TAHA VPN <span class="brand-5g">5G</span></p>
+  <p>Made by AREF KH — 2026</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
